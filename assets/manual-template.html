@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{TITLE}}</title>
+  <style>
+    :root {
+      --ink:#16181d; --muted:#687077; --line:#e5e8eb; --soft:#f6f8f7; --panel:#fff;
+      --brand:#b7ff00; --brand-dark:#253100; --accent:#ff3d54; --accent-2:#11151a;
+      --warn-bg:#fff7e6; --warn-line:#ffd18a; --ok-bg:#efffcd; --ok-line:#c8ff52;
+      --blue-bg:#eef6ff; --blue-line:#b6d9ff; --shadow:0 18px 55px rgba(20,24,28,.08);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:#eef0ef; color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif; line-height:1.65; }
+    .page { max-width:1180px; margin:0 auto; padding:32px 24px 56px; }
+    .hero { display:grid; grid-template-columns:minmax(0,1.25fr) 380px; gap:24px; padding:34px; border:1px solid var(--line); border-radius:18px; background:linear-gradient(135deg,#fff 0%,#f9fbf7 100%); box-shadow:var(--shadow); }
+    .eyebrow { display:inline-flex; margin-bottom:14px; padding:5px 10px; border-radius:999px; background:var(--brand); color:var(--brand-dark); font-size:13px; font-weight:850; }
+    h1 { margin:0 0 12px; font-size:38px; line-height:1.12; letter-spacing:0; }
+    h2 { margin:0 0 14px; font-size:25px; line-height:1.2; letter-spacing:0; }
+    h3 { margin:24px 0 10px; font-size:18px; line-height:1.3; }
+    p { margin:0 0 12px; }
+    .hero p,.lead { color:var(--muted); font-size:16px; }
+    .hero-card { display:grid; align-content:start; gap:12px; padding:20px; border-radius:14px; background:#16181d; color:#fff; }
+    .hero-card strong { font-size:18px; }
+    .hero-card ul { margin:0; padding-left:19px; color:#dfe5e7; }
+    .nav { position:sticky; top:0; z-index:20; display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 22px; padding:12px; border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.93); backdrop-filter:blur(12px); }
+    .nav a { padding:8px 12px; border-radius:999px; background:var(--soft); color:#394046; text-decoration:none; font-size:13px; font-weight:800; }
+    section { margin-top:22px; padding:28px; border:1px solid var(--line); border-radius:18px; background:var(--panel); box-shadow:0 10px 32px rgba(20,24,28,.05); }
+    .grid-3,.grid-2 { display:grid; gap:14px; margin-top:16px; }
+    .grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .choice,.card { padding:17px; border:1px solid var(--line); border-radius:12px; background:#fbfcfb; }
+    .choice b,.card b { display:block; margin-bottom:6px; font-size:16px; }
+    .choice span,.card span { color:var(--muted); font-size:14px; }
+    .callout { margin:16px 0; padding:14px 16px; border:1px solid var(--blue-line); border-radius:12px; background:var(--blue-bg); }
+    .callout.warn { border-color:var(--warn-line); background:var(--warn-bg); }
+    .callout.ok { border-color:var(--ok-line); background:var(--ok-bg); }
+    .callout b { display:block; margin-bottom:4px; }
+    .steps { display:grid; gap:10px; margin:16px 0; padding:0; list-style:none; counter-reset:step; }
+    .steps li { position:relative; min-height:44px; padding:12px 14px 12px 58px; border:1px solid var(--line); border-radius:12px; background:#fbfcfb; }
+    .steps li::before { counter-increment:step; content:counter(step); position:absolute; left:14px; top:13px; display:grid; width:28px; height:28px; place-items:center; border-radius:50%; background:var(--brand); color:var(--brand-dark); font-weight:850; line-height:1; }
+    .steps b { display:block; margin-bottom:3px; }
+    .steps span { color:var(--muted); }
+    .shot { margin:18px 0 8px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; }
+    .shot-title { padding:12px 14px; border-bottom:1px solid var(--line); font-weight:850; background:#f7f9f8; }
+    .shot-wrap { position:relative; background:#fff; }
+    .shot img { display:block; width:100%; height:auto; }
+    .shot figcaption { padding:11px 14px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+    .mark { position:absolute; border:3px solid var(--accent); border-radius:14px; box-shadow:0 0 0 9999px rgba(0,0,0,.02), 0 0 0 2px rgba(255,255,255,.95) inset; pointer-events:none; }
+    .pin { position:absolute; left:-14px; top:-15px; display:grid; width:30px; height:30px; place-items:center; border-radius:50%; background:var(--accent); color:#fff; border:2px solid #fff; font-weight:900; line-height:1; box-shadow:0 8px 20px rgba(0,0,0,.18); }
+    .note { position:absolute; max-width:260px; display:flex; gap:8px; align-items:flex-start; padding:8px 10px; border-radius:10px; background:rgba(17,21,26,.92); color:#fff; font-size:13px; line-height:1.35; box-shadow:0 10px 30px rgba(0,0,0,.22); }
+    .note b { display:grid; flex:0 0 22px; width:22px; height:22px; place-items:center; border-radius:50%; background:var(--brand); color:var(--brand-dark); line-height:1; }
+    .legend { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 14px; margin:0; padding:12px 14px 14px 42px; border-top:1px solid var(--line); background:#fbfcfb; color:#394046; }
+    .legend li { padding-left:2px; }
+    .legend b { display:inline-grid; width:22px; height:22px; margin-right:6px; place-items:center; border-radius:50%; background:var(--accent); color:#fff; line-height:1; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    th,td { padding:12px 14px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:#f7f9f8; font-size:14px; }
+    tr:last-child td { border-bottom:0; }
+    code { padding:2px 6px; border-radius:6px; background:#eef1ef; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.94em; }
+    pre { white-space:pre-wrap; margin:10px 0 0; padding:12px; border-radius:10px; background:#11151a; color:#edf3f4; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; line-height:1.55; }
+    .footer { margin-top:18px; color:var(--muted); text-align:center; font-size:13px; }
+    @media (max-width:900px) { .page{padding:18px 12px 36px;} .hero,.grid-3,.grid-2,.legend{grid-template-columns:1fr;} h1{font-size:30px;} section{padding:20px;} .nav{position:static;} .note{display:none;} .mark{border-width:2px;} }
+    @media print { body{background:#fff;} .page{max-width:none;padding:0;} .nav{display:none;} section,.hero{box-shadow:none;break-inside:avoid;} .shot{break-inside:avoid;} .note{background:#11151a !important;color:#fff !important;} }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">{{AUDIENCE}} · {{DATE}}</div>
+        <h1>{{H1}}</h1>
+        <p>{{LEAD}}</p>
+      </div>
+      <aside class="hero-card">
+        <strong>最重要的 3 条规则</strong>
+        <ul>
+          <li>{{RULE_1}}</li>
+          <li>{{RULE_2}}</li>
+          <li>{{RULE_3}}</li>
+        </ul>
+      </aside>
+    </header>
+
+    <nav class="nav" aria-label="目录">
+      <a href="#choose">先选入口</a>
+      <a href="#flow-a-shot">流程 A 圈注</a>
+      <a href="#flow-a-rules">流程 A 规则</a>
+      <a href="#flow-b-shot">流程 B 圈注</a>
+      <a href="#check">提交前检查</a>
+    </nav>
+
+    <section id="choose">
+      <h2>一、先判断用哪个入口</h2>
+      <p class="lead">{{SCENARIO_LEAD}}</p>
+      <div class="grid-3">
+        <div class="choice"><b>{{SCENARIO_1}}</b><span>{{SCENARIO_1_DESC}}</span></div>
+        <div class="choice"><b>{{SCENARIO_2}}</b><span>{{SCENARIO_2_DESC}}</span></div>
+        <div class="choice"><b>{{SCENARIO_3}}</b><span>{{SCENARIO_3_DESC}}</span></div>
+      </div>
+      <div class="callout warn"><b>{{BOUNDARY_TITLE}}</b>{{BOUNDARY_TEXT}}</div>
+    </section>
+
+    <section id="flow-a-shot">
+      <h2>二、{{FLOW_A_NAME}}：图上看操作</h2>
+      <p class="lead">目标是{{FLOW_A_GOAL}}</p>
+      {{ANNOTATED_SCREENSHOT}}
+    </section>
+
+    <section id="flow-a-rules">
+      <h2>三、{{FLOW_A_NAME}}：规则怎么写</h2>
+      <div class="callout ok"><b>核心逻辑</b>{{FLOW_A_CORE_RULE}}</div>
+      {{FIELD_TABLE_OR_STEPS}}
+    </section>
+
+    <section id="check">
+      <h2>六、提交前只检查 5 件事</h2>
+      <ol class="steps">
+        <li><b>{{CHECK_1}}</b><span>{{CHECK_1_DESC}}</span></li>
+        <li><b>{{CHECK_2}}</b><span>{{CHECK_2_DESC}}</span></li>
+        <li><b>{{CHECK_3}}</b><span>{{CHECK_3_DESC}}</span></li>
+        <li><b>{{CHECK_4}}</b><span>{{CHECK_4_DESC}}</span></li>
+        <li><b>{{CHECK_5}}</b><span>{{CHECK_5_DESC}}</span></li>
+      </ol>
+      <div class="callout warn"><b>{{FINAL_WARNING_TITLE}}</b>{{FINAL_WARNING_TEXT}}</div>
+    </section>
+
+    <div class="footer">{{FOOTER}}</div>
+  </main>
+</body>
+</html>
